@@ -1,0 +1,21 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Shader" path="res://shaders/screen_fx.gdshader" id="1_fx"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_fx"]
+shader = ExtResource("1_fx")
+shader_parameter/vignette_strength = 0.85
+shader_parameter/vignette_inner = 0.45
+shader_parameter/vignette_outer = 1.05
+shader_parameter/grain_amount = 0.05
+shader_parameter/grain_fps = 18.0
+
+[node name="ScreenFX" type="CanvasLayer"]
+layer = 50
+
+[node name="Overlay" type="ColorRect" parent="."]
+material = SubResource("ShaderMaterial_fx")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2

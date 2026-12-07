@@ -1,0 +1,149 @@
+[gd_scene load_steps=16 format=3]
+
+[ext_resource type="Script" path="res://scenes/day/hallway.gd" id="1_room"]
+[ext_resource type="TileSet" path="res://assets/tiles/room_tileset.tres" id="2_tiles"]
+[ext_resource type="PackedScene" path="res://scenes/day/player.tscn" id="3_player"]
+[ext_resource type="PackedScene" path="res://scenes/props/door.tscn" id="4_door"]
+[ext_resource type="PackedScene" path="res://scenes/props/exit.tscn" id="5_exit"]
+[ext_resource type="PackedScene" path="res://scenes/props/note.tscn" id="6_note"]
+[ext_resource type="PackedScene" path="res://scenes/props/clock.tscn" id="7_clock"]
+[ext_resource type="PackedScene" path="res://scenes/props/frame.tscn" id="8_frame"]
+[ext_resource type="Script" path="res://scenes/components/condition_lock.gd" id="9_lock"]
+[ext_resource type="Script" path="res://scenes/fx/flicker_light.gd" id="10_flicker"]
+[ext_resource type="PackedScene" path="res://scenes/fx/screen_fx.tscn" id="11_fx"]
+[ext_resource type="Texture2D" path="res://assets/sprites/frame_2.png" id="12_frame2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/frame_3.png" id="13_frame3"]
+[ext_resource type="PackedScene" path="res://scenes/props/pickup_item.tscn" id="14_pickup"]
+[ext_resource type="Resource" path="res://data/items/faca_cozinha.tres" id="15_knife"]
+
+[sub_resource type="Gradient" id="Gradient_light"]
+offsets = PackedFloat32Array(0, 0.35, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0.45, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_light"]
+gradient = SubResource("Gradient_light")
+width = 128
+height = 128
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[node name="Hallway" type="Node2D"]
+script = ExtResource("1_room")
+player_start = Vector2i(5, 3)
+
+[node name="CanvasModulate" type="CanvasModulate" parent="."]
+color = Color(0.36, 0.33, 0.31, 1)
+
+[node name="Room" type="Node2D" parent="."]
+
+[node name="Floor" type="TileMapLayer" parent="Room"]
+tile_set = ExtResource("2_tiles")
+
+[node name="Objects" type="Node2D" parent="Room"]
+y_sort_enabled = true
+
+[node name="BedroomDoor" parent="Room/Objects" instance=ExtResource("4_door")]
+position = Vector2(80, 32)
+target_scene = "res://scenes/day/bedroom.tscn"
+target_spawn = "corredor"
+spawn_id = "quarto"
+
+[node name="Note" parent="Room/Objects" instance=ExtResource("6_note")]
+position = Vector2(96, 32)
+
+[node name="Clock" parent="Room/Objects" instance=ExtResource("7_clock")]
+position = Vector2(160, 48)
+
+[node name="Frame1" parent="Room/Objects" instance=ExtResource("8_frame")]
+position = Vector2(208, 32)
+
+[node name="Frame2" parent="Room/Objects" instance=ExtResource("8_frame")]
+position = Vector2(320, 32)
+tilt_degrees = 5.0
+description_lines = Array[String](["Uma cadeira vazia num quarto."])
+
+[node name="Sprite" parent="Room/Objects/Frame2" index="0"]
+texture = ExtResource("12_frame2")
+
+[node name="Frame3" parent="Room/Objects" instance=ExtResource("8_frame")]
+position = Vector2(448, 32)
+tilt_degrees = -4.0
+description_lines = Array[String](["Uma janela escura, à noite."])
+
+[node name="Sprite" parent="Room/Objects/Frame3" index="0"]
+texture = ExtResource("13_frame3")
+
+[node name="Door1" parent="Room/Objects" instance=ExtResource("4_door")]
+position = Vector2(256, 32)
+
+[node name="Lock" type="Node" parent="Room/Objects/Door1"]
+script = ExtResource("9_lock")
+flag = "note_taken"
+
+[node name="Door2" parent="Room/Objects" instance=ExtResource("4_door")]
+position = Vector2(384, 32)
+
+[node name="Lock" type="Node" parent="Room/Objects/Door2"]
+script = ExtResource("9_lock")
+flag = "note_taken"
+
+[node name="Door3" parent="Room/Objects" instance=ExtResource("4_door")]
+position = Vector2(512, 32)
+
+[node name="Lock" type="Node" parent="Room/Objects/Door3"]
+script = ExtResource("9_lock")
+flag = "note_taken"
+
+[node name="ExitLeft" parent="Room/Objects" instance=ExtResource("5_exit")]
+position = Vector2(0, 80)
+
+[node name="Lock" type="Node" parent="Room/Objects/ExitLeft"]
+script = ExtResource("9_lock")
+flag = "note_taken"
+
+[node name="ExitRight" parent="Room/Objects" instance=ExtResource("5_exit")]
+position = Vector2(624, 80)
+
+[node name="Sprite" parent="Room/Objects/ExitRight" index="0"]
+flip_h = true
+offset = Vector2(-32, -32)
+
+[node name="Lock" type="Node" parent="Room/Objects/ExitRight"]
+script = ExtResource("9_lock")
+flag = "note_taken"
+
+[node name="Knife" parent="Room/Objects" instance=ExtResource("14_pickup")]
+position = Vector2(320, 80)
+item = ExtResource("15_knife")
+
+[node name="Player" parent="Room/Objects" instance=ExtResource("3_player")]
+position = Vector2(80, 48)
+
+[node name="Camera" type="Camera2D" parent="Room/Objects/Player"]
+position = Vector2(8, 8)
+zoom = Vector2(2, 2)
+
+[node name="Light1" type="PointLight2D" parent="Room"]
+position = Vector2(120, 60)
+color = Color(1, 0.8, 0.55, 1)
+energy = 0.9
+texture = SubResource("GradientTexture2D_light")
+texture_scale = 1.4
+
+[node name="Light2" type="PointLight2D" parent="Room"]
+position = Vector2(312, 60)
+color = Color(1, 0.8, 0.55, 1)
+energy = 0.9
+texture = SubResource("GradientTexture2D_light")
+texture_scale = 1.4
+script = ExtResource("10_flicker")
+
+[node name="Light3" type="PointLight2D" parent="Room"]
+position = Vector2(504, 60)
+color = Color(1, 0.8, 0.55, 1)
+energy = 0.9
+texture = SubResource("GradientTexture2D_light")
+texture_scale = 1.4
+
+[node name="ScreenFX" parent="." instance=ExtResource("11_fx")]

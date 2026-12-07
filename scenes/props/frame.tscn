@@ -1,0 +1,17 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scenes/props/crooked_frame.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/sprites/frame_1.png" id="2_tex"]
+[ext_resource type="Script" path="res://scenes/components/interactable.gd" id="3_inter"]
+
+[node name="Frame" type="Node2D"]
+script = ExtResource("1_script")
+tilt_degrees = -7.0
+description_lines = Array[String](["Uma paisagem com uma árvore seca."])
+
+[node name="Sprite" type="Sprite2D" parent="."]
+position = Vector2(8, -6)
+texture = ExtResource("2_tex")
+
+[node name="Interactable" type="Node" parent="."]
+script = ExtResource("3_inter")

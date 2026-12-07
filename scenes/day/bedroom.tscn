@@ -1,0 +1,96 @@
+[gd_scene load_steps=15 format=3]
+
+[ext_resource type="Script" path="res://scenes/day/bedroom.gd" id="1_room"]
+[ext_resource type="TileSet" path="res://assets/tiles/room_tileset.tres" id="2_tiles"]
+[ext_resource type="PackedScene" uid="uid://ca66fc7qp6lxs" path="res://scenes/day/player.tscn" id="3_player"]
+[ext_resource type="PackedScene" path="res://scenes/props/bed.tscn" id="4_bed"]
+[ext_resource type="PackedScene" path="res://scenes/props/workbench.tscn" id="5_bench"]
+[ext_resource type="PackedScene" path="res://scenes/props/bookshelf.tscn" id="6_shelf"]
+[ext_resource type="PackedScene" path="res://scenes/props/plant.tscn" id="7_plant"]
+[ext_resource type="PackedScene" path="res://scenes/props/window.tscn" id="8_window"]
+[ext_resource type="PackedScene" path="res://scenes/props/door.tscn" id="9_door"]
+[ext_resource type="PackedScene" path="res://scenes/props/painting.tscn" id="10_painting"]
+[ext_resource type="PackedScene" path="res://scenes/props/drawings.tscn" id="11_drawings"]
+[ext_resource type="PackedScene" path="res://scenes/fx/screen_fx.tscn" id="12_fx"]
+[ext_resource type="PackedScene" path="res://scenes/props/bedroom_clock.tscn" id="13_clock"]
+
+[sub_resource type="Gradient" id="Gradient_light"]
+offsets = PackedFloat32Array(0, 0.35, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0.45, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_light"]
+gradient = SubResource("Gradient_light")
+width = 128
+height = 128
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[node name="Bedroom" type="Node2D"]
+script = ExtResource("1_room")
+
+[node name="CanvasModulate" type="CanvasModulate" parent="."]
+color = Color(0.48, 0.43, 0.4, 1)
+
+[node name="Room" type="Node2D" parent="."]
+position = Vector2(160, 84)
+
+[node name="Floor" type="TileMapLayer" parent="Room"]
+tile_set = ExtResource("2_tiles")
+
+[node name="Objects" type="Node2D" parent="Room"]
+y_sort_enabled = true
+
+[node name="Bed" parent="Room/Objects" instance=ExtResource("4_bed")]
+position = Vector2(16, 64)
+
+[node name="Workbench" parent="Room/Objects" instance=ExtResource("5_bench")]
+position = Vector2(32, 48)
+
+[node name="BedroomClock" parent="Room/Objects" instance=ExtResource("13_clock")]
+position = Vector2(48, 48)
+
+[node name="Bookshelf" parent="Room/Objects" instance=ExtResource("6_shelf")]
+position = Vector2(112, 48)
+
+[node name="Plant" parent="Room/Objects" instance=ExtResource("7_plant")]
+position = Vector2(96, 48)
+
+[node name="Window" parent="Room/Objects" instance=ExtResource("8_window")]
+position = Vector2(64, 32)
+
+[node name="Painting" parent="Room/Objects" instance=ExtResource("10_painting")]
+position = Vector2(160, 32)
+
+[node name="Drawings" parent="Room/Objects" instance=ExtResource("11_drawings")]
+position = Vector2(208, 32)
+
+[node name="Door" parent="Room/Objects" instance=ExtResource("9_door")]
+position = Vector2(272, 32)
+target_scene = "res://scenes/day/hallway.tscn"
+target_spawn = "quarto"
+spawn_id = "corredor"
+
+[node name="Player" parent="Room/Objects" instance=ExtResource("3_player")]
+position = Vector2(32, 80)
+
+[node name="Camera" type="Camera2D" parent="Room/Objects/Player"]
+position = Vector2(8, 8)
+zoom = Vector2(2, 2)
+
+[node name="LampLight" type="PointLight2D" parent="Room"]
+position = Vector2(39, 38)
+color = Color(1, 0.76, 0.45, 1)
+energy = 1.3
+texture = SubResource("GradientTexture2D_light")
+texture_scale = 1.7
+
+[node name="WindowLight" type="PointLight2D" parent="Room"]
+position = Vector2(80, 60)
+scale = Vector2(1, 1.6)
+color = Color(0.55, 0.66, 0.85, 1)
+energy = 1.5
+texture = SubResource("GradientTexture2D_light")
+texture_scale = 1.1
+
+[node name="ScreenFX" parent="." instance=ExtResource("12_fx")]

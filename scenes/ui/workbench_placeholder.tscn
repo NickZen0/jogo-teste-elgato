@@ -1,0 +1,83 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scenes/ui/modal_panel.gd" id="1_wb"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_panel"]
+bg_color = Color(0.05, 0.04, 0.04, 0.96)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.55, 0.49, 0.38, 1)
+anti_aliasing = false
+
+[sub_resource type="LabelSettings" id="LabelSettings_title"]
+font_size = 22
+font_color = Color(0.72, 0.36, 0.34, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_body"]
+font_size = 22
+font_color = Color(0.86, 0.82, 0.72, 1)
+
+[node name="WorkbenchPlaceholder" type="CanvasLayer"]
+process_mode = 3
+layer = 90
+script = ExtResource("1_wb")
+
+[node name="Dim" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0, 0, 0, 0.6)
+
+[node name="Panel" type="Panel" parent="."]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -200.0
+offset_top = -90.0
+offset_right = 200.0
+offset_bottom = 90.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
+
+[node name="VBox" type="VBoxContainer" parent="Panel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 16.0
+offset_top = 12.0
+offset_right = -16.0
+offset_bottom = -12.0
+theme_override_constants/separation = 8
+
+[node name="Title" type="Label" parent="Panel/VBox"]
+layout_mode = 2
+text = "BANCADA"
+label_settings = SubResource("LabelSettings_title")
+horizontal_alignment = 1
+
+[node name="Clock" type="Label" parent="Panel/VBox"]
+layout_mode = 2
+text = "Uma bancada velha, ao lado da cama."
+label_settings = SubResource("LabelSettings_body")
+autowrap_mode = 3
+
+[node name="Info" type="Label" parent="Panel/VBox"]
+layout_mode = 2
+text = "Aqui você vai escolher até 3 coisas para levar para o sonho.
+(ainda não dá — em breve)"
+label_settings = SubResource("LabelSettings_body")
+autowrap_mode = 3
+
+[node name="Hint" type="Label" parent="Panel/VBox"]
+modulate = Color(1, 1, 1, 0.55)
+layout_mode = 2
+size_flags_vertical = 10
+text = "[E] fechar"
+label_settings = SubResource("LabelSettings_body")
+horizontal_alignment = 2

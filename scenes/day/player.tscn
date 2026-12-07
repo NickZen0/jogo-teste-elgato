@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://ca66fc7qp6lxs"]
+
+[ext_resource type="Script" uid="uid://c4b281i15rp7n" path="res://scenes/day/player.gd" id="1_player"]
+[ext_resource type="Texture2D" uid="uid://es33libbx2n3" path="res://assets/sprites/girl.png" id="2_girl"]
+
+[node name="Player" type="Node2D" unique_id=376919514]
+script = ExtResource("1_player")
+
+[node name="Sprite" type="Sprite2D" parent="." unique_id=993637718]
+texture = ExtResource("2_girl")
+centered = false
+offset = Vector2(0, -8)
+hframes = 3
+vframes = 4
